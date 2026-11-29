@@ -108,8 +108,10 @@ function render() {
   for (const section of sections) {
     section.prompts.forEach((prompt, i) => {
       const index = flatPrompts.length;
-      // Pass the color to buildCard for the first prompt of the section
-      frag.append(buildCard(prompt, index, i === 0 ? section.title : '', section.tagColor));
+      
+      // CHANGE HERE: Pass section.title to every card, not just i === 0
+      frag.append(buildCard(prompt, index, section.title, section.tagColor));
+      
       flatPrompts.push(prompt);
     });
   }
@@ -125,32 +127,53 @@ function buildCard(prompt, index, sectionTitle = '', tagColor = null) {
   card.setAttribute('role', 'button');
   card.setAttribute('aria-label', `Copy prompt: ${prompt.title}`);
 
-  if (sectionTitle) {
-    card.classList.add('card-section-start');
-    card.dataset.sectionTitle = sectionTitle;
-    // Apply the custom color via a CSS variable
-    if (tagColor) card.style.setProperty('--tag-color', tagColor);
-  }
-
   // Top Row (Title + Copy Hint)
   const topRow = document.createElement('div');
   topRow.className = 'card-top';
 
+  // Wrapper to stack the section tag and the card title
+  const titleGroup = document.createElement('div');
+  titleGroup.className = 'card-title-group';
+  // Inline styles to guarantee the layout, but you can move these to your CSS file
+  titleGroup.style.display = 'flex';
+  titleGroup.style.flexDirection = 'column';
+  titleGroup.style.alignItems = 'flex-start';
+  titleGroup.style.gap = '2px';
+
+  // Add the section tag/badge
+  if (sectionTitle) {
+    const tag = document.createElement('span');
+    tag.className = 'card-tag';
+    tag.textContent = sectionTitle;
+    // Apply the custom color from your JSON directly to the tag
+    if (tagColor) tag.style.color = tagColor;
+    
+    // Optional: You could also add a background tint based on the tagColor if you want
+    // tag.style.backgroundColor = `${tagColor}20`; // 20 is hex for 12% opacity
+
+    titleGroup.append(tag);
+  }
+
   const title = document.createElement('span');
   title.className = 'card-title';
   title.textContent = prompt.title;
+  titleGroup.append(title);
 
   const copyHint = document.createElement('span');
   copyHint.className = 'card-copy-hint';
   copyHint.innerHTML = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Copy Icon -->
+    <svg class="icon-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
     </svg>
-    Copy
+    <!-- Check Icon -->
+    <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#21B86D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
   `;
 
-  topRow.append(title, copyHint);
+  topRow.append(titleGroup, copyHint);
 
   // Bottom Row (Eye Icon + Star Icon)
   const bottomRow = document.createElement('div');
@@ -220,18 +243,10 @@ async function handleCopy(card, index) {
   const ok = await copyText(flatPrompts[index].text);
   if (!ok) { openDialog(index); return; }
 
-  const hint = card.querySelector('.card-copy-hint');
-  const originalHTML = hint.innerHTML;
   card.classList.add('is-copied');
-  hint.innerHTML = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span style="color: #1a7f37;">Copied</span>
-  `;
+  
   clearTimeout(card._reset);
   card._reset = setTimeout(() => {
-    hint.innerHTML = originalHTML;
     card.classList.remove('is-copied');
   }, 1400);
 }
