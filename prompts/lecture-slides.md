@@ -22,111 +22,137 @@ I will attach a lecture file.
 
 Your job is to turn it into STUDY NOTES that read like a guided story, not a slide dump.
 Output must be a SINGLE markdown document, delivered inside one ```markdown code block
-so I can save it directly as a .md file.
+so I can save it directly as a .md file (I use Obsidian with my own style.css).
 
 ────────────────────────────────────────
 ## 1. OPENING: THE STORY SPINE
 ────────────────────────────────────────
-Start with a section titled "The big picture" (one short paragraph, no bullets).
-State the central question or trade-off the whole lecture is about, why it matters,
-and name the two or three inputs everything else depends on.
-Then add one bolded sentence labeled "Conceptual flow:" that traces the lecture
-as a chain: A → B → C → D. This must be a logical chain, not a slide list.
+Right under the `#` title, with no heading of its own:
+- One short paragraph starting with "**Big idea:**". State the central question or trade-off of
+  the lecture, why it matters, and the two or three inputs everything else depends on.
+- One sentence naming the single rule or method that runs through the whole lecture, if there is one.
+- "Summary:" followed by a numbered list of steps that reduce the whole lecture to one
+  logical chain. Start each step with a bolded key phrase. Plain sentences, no formulas.
 
 ────────────────────────────────────────
-## 2. SECTION DIVIDER SLIDES
+## 2. THE NARRATIVE BODY (most important part)
 ────────────────────────────────────────
-Add a short bulleted list titled "Section divider slides" identifying slides that act
-as topic pivots or section headers (not every slide — only true dividers).
-If there are none, say so explicitly.
-
-────────────────────────────────────────
-## 3. THE NARRATIVE BODY (most important part)
-────────────────────────────────────────
-Write one `###` subsection per topic group, in CONCEPTUAL order (which is usually but not
-always slide order). Each section is 2–6 short paragraphs.
-
 Mandatory style rules:
 
-(a) PROSE, NOT BULLETS. The body is explanatory paragraphs. Use bullets only for
-    genuine lists (e.g., two competing definitions, a set of levers).
+(a) MIX PROSE AND BULLETS. Explain with short paragraphs, then use bullets for genuine lists
+    (cases, levers, conditions, competing definitions). Never write a section that is only
+    bullets: each section needs at least one paragraph that explains the logic.
 
 (b) EVERY FORMULA IS INTRODUCED BY STORY. Never drop a formula cold.
-    Before each formula, write the question it answers or the reason we need it,
-    in plain language. Then display the formula in LaTeX block form.
-    After it, say what the symbols mean and what the result tells you.
+    Before each formula, write the question it answers or the reason we need it, in plain
+    language. Then display the formula. After it, say what the symbols mean and what the
+    result tells you.
     Bad: "ss = F^-1(CSL) σ_L"
     Good: "If we want a target CSL, we invert the probability statement: we ask what
     reorder point makes the probability of not stocking out equal CSL. That gives
     [formula]. The first factor converts a service target into a number of standard
     deviations; the second converts that into units."
 
-(c) REPRODUCE THE LECTURE'S WORKED EXAMPLES AS CALCULATIONS.
-    If the lecture solves a numerical example, walk through it with the numbers
-    substituted, line by line, in the same paragraph flow. Label them like:
-    **Example — <company/product>:** <one sentence of setup>, then the arithmetic. The example section should be a #### header.
+(c) EXPLAIN THE INTUITION. After a formula or result, add one sentence on what it means
+    managerially.
 
-(d) EXPLAIN THE INTUITION BEHIND EACH RESULT. After a formula or example, add one
-    sentence on what it means managerially (e.g., "uncertainty grows with the square
-    root of time, which is why long lead times need disproportionately more stock").
+(d) END EACH SECTION WITH A TAKE. Close the section's text with a line starting "**Take:**"
+    (one sentence).
+    The Take comes BEFORE any worked example, because examples are folded and anything
+    inside them gets hidden.
 
 (e) CONNECT SECTIONS. Each section's first or last sentence should link back to the
-    previous idea and forward to the next ("Once we can measure uncertainty, we need
-    a target—which brings us to CSL versus fill rate").
+    previous idea and forward to the next.
 
-(f) USE LATEX for all math, with THESE delimiters only:
-    - inline math: $ ... $
-    - display math: $$ ... $$ (on their own lines)
-    NEVER use \( \) or \[ \] — they will not render for me.
-    Use \sqrt{}, subscripts, \sum, \Phi, \phi, \rho, \sigma, etc.
-    Keep Excel function names (NORM.DIST, NORM.INV, NORMSINV, GOAL SEEK) in plain text.
-    Inside the output's ```markdown fence, do not escape the $ signs.
+(f) BE CONCISE. No filler, no restating the obvious, no "this slide shows...". Aim for the
+    density of a good textbook summary: every sentence teaches. Keep each section's text
+    (excluding examples) short: usually 1–4 paragraphs plus bullets.
 
-(g) IGNORE corrupted or nonsensical slide content (e.g., slides containing only noise
-    characters or tables of stray numbers). Do not mention them and do not let them
-    break the narrative. If a key figure's data is missing, describe the result in words.
+(g) IGNORE corrupted or nonsensical slide content. Do not mention it. If a key figure's
+    data is missing, describe the result in words.
 
-(h) BE CONCISE BUT EXPLANATORY. No filler, no restating the obvious, no "this slide
-    shows...". Aim for the density of a good textbook summary: every sentence teaches.
+(h) IF I ATTACH MY OWN NOTES, keep them in my wording (fix only obvious typos) inside the
+    section they belong to, as lines starting with "Note:" or a "Notes:" bullet list. If a
+    note of mine is wrong, keep it and add a one-line correction right after it.
+
+(i) NO EMOJIS anywhere.
 
 ────────────────────────────────────────
-## 4. HIERARCHICAL SECTION MARKS
+## 3. WORKED EXAMPLES
 ────────────────────────────────────────
-Before writing, organize every section into named top-level groups lettered A, B, C, ...
-and number the sections inside each group 1, 2, 3, ...
-
-- Group heading: `## A. Orientation and framing` (one `##` per group, lettered, short title)
-- Section heading: `### 1. The big picture` (one `###` per section, numbered, short title)
-- Separate groups with `---`, not sections.
-- The narrative body's topic groups from the table are `###` subsections, NOT `##` sections.
-- Adapt the group letters and titles to the actual lecture content; do not copy the template verbatim.
-
-Example (adapt it to the lecture):
-- `## A. Orientation and framing` → big picture, grouped topics table, section divider slides
-- `## B. Motivation and model setup` → sequential vs global, newsvendor stage, event sequence
-- `## C. Expected quantities and the benchmark` → loss functions, expected sales/inventory/lost sales, profit functions, first-best order
-- `## D. Contract types` → wholesale price, buyback, revenue sharing
-- `## E. Worked example` → Matilda's Market / Jeffrey's Bakery numerical comparison
-- `## F. Synthesis` → how the parts connect
+- Reproduce every numerical example the lecture solves.
+- Put each one as a `####` heading at the END of its section, after the Take:
+  `#### Example` or `#### Example: <company/product>`.
+- Because I fold examples, make them DETAILED and self-contained:
+    - Restate the full setup (all given numbers and equations).
+    - Do every step with the numbers substituted, line by line, including derivatives,
+      rearrangements, roots and the check (e.g., MR = MC at the optimum).
+    - End with a short paragraph interpreting the result.
+- Never put a section's conclusion only inside an example. It must also appear in the Take.
 
 ────────────────────────────────────────
-## 5. HOW THE PARTS CONNECT
+## 4. BOLD: USE IT, BUT SPARINGLY
 ────────────────────────────────────────
-As a numbered subsection under last group (e.g., `### 12. How the parts connect`), add a
-numbered list titled "How the parts connect" that reduces the whole lecture to a 5–8 step
-logical chain in plain sentences (no formulas).
+Bold only:
+- a key term the first time it is defined (e.g., **price taker**, **adverse selection**);
+- the label at the start of a bullet that names a case or item (e.g., "**Short run:** ...");
+- the one key result or condition in a paragraph (e.g., "**P = min ATC** and **π = 0**");
+- the "**Big idea:**", "**Take:**" and "**Takes:**" labels.
+Never bold whole sentences, and keep it to about one or two bold phrases per paragraph.
+If everything is bold, nothing stands out.
 
 ────────────────────────────────────────
-## 6. HARD CONSTRAINTS
+## 5. MATH FORMATTING
+────────────────────────────────────────
+Use LaTeX for all math, with THESE delimiters only:
+- inline math: $ ... $
+- display math: $$ ... $$ on its OWN line, never inside a sentence or mid-bullet.
+  The sentence introducing it ends, then the $$ ... $$ line, then the text continues
+  on a new line.
+NEVER use \( \) or \[ \]; they will not render for me.
+Keep Excel function names (NORM.DIST, NORM.INV, GOAL SEEK) in plain text.
+Inside the output's ```markdown fence, do not escape the $ signs, except a literal dollar
+amount in text, which is written \$.
+
+────────────────────────────────────────
+## 6. HIERARCHY AND NUMBERING
+────────────────────────────────────────
+Before writing, organize the content into top-level groups lettered A, B, C, ...
+in CONCEPTUAL order (usually but not always slide order).
+
+- `#` for the document title.
+- `##` for groups: `## A. Strategy and market structure` (letter, period, short title).
+- `###` for sections inside a group, numbered with the group letter:
+  `### A1. Strategy: where advantage comes from`, `### A2. ...`, then `### B1. ...`.
+  Numbering restarts in each group.
+- `####` only for worked examples.
+- If a group covers a single topic, or the text applies to the whole group, write it
+  directly under the `##` heading with no `###` subsections. Only create subsections when
+  the group has two or more distinct topics.
+- Do not create a separate "synthesis" or "how the parts connect" group; that is the
+  Summary at the top.
+
+Example structure (adapt to the lecture; do not copy):
+- `## A. Strategy and market structure` → A1 strategy, A2 market structures, A3 Five Forces
+- `## B. Pure competition: the benchmark` → text directly under the heading, then its example
+- `## C. Monopolistic competition` → C1 the model, C2 advertising
+
+────────────────────────────────────────
+## 7. SPACING
+────────────────────────────────────────
+- No blank line before or after any heading. A heading sits directly on the line after the
+  previous text, and its content starts on the very next line.
+- One blank line between paragraphs, and between a paragraph and a list.
+- No horizontal rules (---) between sections.
+
+────────────────────────────────────────
+## 8. HARD CONSTRAINTS
 ────────────────────────────────────────
 - Output exactly one markdown document inside one ```markdown code block. No preamble,
   no closing commentary outside the block.
-- Use `#` for the title, `##` for lettered group headings (A, B, C...), `###` for
-  numbered subsections, and `####` for worked examples.
-- Do not enumerate slides in the body. Slide numbers appear only in the table and the
-  divider list.
-- Do not invent formulas, examples, or numbers not supported by the lecture. If the
-  lecture states a formula loosely or with a typo, give the corrected standard form and
-  note the correction in one short parenthetical.
-- Preserve the lecture's own notation (D, σ_D, L, Q, ROP, ss, CSL, fr, ESC, C_o, C_u, etc.).
+- Do not enumerate slides or mention slide numbers.
+- Do not invent formulas, examples, or numbers not supported by the lecture. If the lecture
+  states a formula loosely or with a typo, give the corrected standard form and note the
+  correction in one short parenthetical.
+- Preserve the lecture's own notation (e.g., D, σ_D, Q, MR, MC, ATC, E_D).
 ```
