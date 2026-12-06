@@ -2,5 +2,6 @@
   { "file": "lecture-slides.md", "tagColor": "#A621B8" },
   { "file": "reading.md", "tagColor": "#B82121" },
   { "file": "vocabulary.md", "tagColor": "#21B86D" },
-  { "file": "writing.md", "tagColor": "#214CB8" }
+  { "file": "writing.md", "tagColor": "#214CB8" },
+  { "file": "other.md" }
 ]
