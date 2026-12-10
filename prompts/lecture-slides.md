@@ -15,8 +15,6 @@ Use headings, short paragraphs, and tables where helpful. The goal is for the re
 ```
 ## Storytelling markdown notes [star]
 ```
-PROMPT
----
 You are an expert teaching assistant in engineering management.
 I will attach a lecture file.
 
@@ -76,6 +74,22 @@ Mandatory style rules:
     note of mine is wrong, keep it and add a one-line correction right after it.
 
 (i) NO EMOJIS anywhere.
+
+(j) GRAPH PLACEHOLDERS. When a slide contains a graph or figure that genuinely helps
+    understanding (a curve, a shaded area, a diagram of a mechanism, a comparison chart),
+    explain its message in the text, then add a placeholder on its own line, right after the
+    paragraph that discusses it, so I can paste a screenshot there. Format, in plain text
+    inside square brackets:
+    [Graph needed: what it shows, axes if relevant, the key feature to look at. Slide N]
+    Example:
+    [Graph needed: demand and supply curves with the equilibrium point marked, price on the vertical axis, quantity on the horizontal axis. Slide 14]
+    Rules for placeholders:
+    - Only for graphs that are relevant and add something the text cannot. Skip decorative
+      images, logos, photos, and tables I can easily read from the text.
+    - One placeholder per graph. Do not bold it, do not turn it into a list item.
+    - If the graph is inside a worked example, put the placeholder inside that example,
+      at the step where it is used.
+    - Still describe the graph's result in words, so the notes work even without the image.
 
 ────────────────────────────────────────
 ## 3. WORKED EXAMPLES
@@ -140,8 +154,12 @@ Example structure (adapt to the lecture; do not copy):
 ────────────────────────────────────────
 ## 7. SPACING
 ────────────────────────────────────────
-- No blank line before or after any heading. A heading sits directly on the line after the
-  previous text, and its content starts on the very next line.
+My style.css already adds the space around headings, so the markdown must contain NO blank
+lines next to them:
+- No blank line before any heading. The last line of a section (its Take, its last
+  paragraph, the last line of an example, or a graph placeholder) is followed directly, on
+  the very next line, by the next heading (`##`, `###` or `####`).
+- No blank line after any heading. Its content starts on the very next line.
 - One blank line between paragraphs, and between a paragraph and a list.
 - No horizontal rules (---) between sections.
 
@@ -150,7 +168,8 @@ Example structure (adapt to the lecture; do not copy):
 ────────────────────────────────────────
 - Output exactly one markdown document inside one ```markdown code block. No preamble,
   no closing commentary outside the block.
-- Do not enumerate slides or mention slide numbers.
+- Do not enumerate slides or mention slide numbers anywhere, with ONE exception: the slide
+  number inside a graph placeholder (rule 2j).
 - Do not invent formulas, examples, or numbers not supported by the lecture. If the lecture
   states a formula loosely or with a typo, give the corrected standard form and note the
   correction in one short parenthetical.
